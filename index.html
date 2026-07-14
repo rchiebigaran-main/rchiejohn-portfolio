@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R-chie John C. Bigaran | Portfolio</title>
+    <style>
+        /* Modern Reset & Theme Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Sections General */
+        section {
+            padding: 5rem 2rem 3rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 90vh;
+            padding-top: 7rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero h3 {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .hero p {
+            max-width: 700px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #0f172a;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            width: fit-content;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .job-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .job-title h3 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+        }
+
+        .company {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .job-card ul {
+            list-style-type: square;
+            margin-left: 1.25rem;
+            color: var(--text-muted);
+        }
+
+        .job-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Projects Downloader Layout */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.1);
+        }
+
+        .project-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .download-btn:hover {
+            background-color: var(--accent);
+            color: #0f172a;
+        }
+
+        /* Skills Grid */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skills-category {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .skills-category h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 0.5rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background-color: #334155;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* Info & Certifications */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Contact Details */
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        /* Interactive Contact Links style */
+        .contact-link {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid #334155;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .job-header { flex-direction: column; gap: 0.5rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">R-chie Bigaran</a>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / About Section -->
+    <section id="about" class="hero">
+        <h3>Hello, I'm</h3>
+        <h1><span>R-chie John C. Bigaran</span></h1>
+        <h3>Machine Engineer & Mechanical Engineering Technology Graduate</h3>
+        <p>
+            A motivated graduate from the Technological University of the Philippines Cavite, specialized in Powerplant Engineering Technology. 
+            I bring hands-on experience in standardized preventive maintenance, machine troubleshooting, production operations, and AutoCAD drafting. 
+            Passionate about reducing unplanned downtime, improving equipment reliability, and driving efficient cross-functional project execution safely.
+        </p>
+        <a href="#contact" class="btn">Get In Touch</a>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2>Work Experience</h2>
+        <div class="timeline">
+            
+            <!-- Job 1 -->
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-title">
+                        <h3>Machine Engineer</h3>
+                        <span class="company">Cyber Power Systems Manufacturing Inc.</span>
+                    </div>
+                    <span class="date">Aug 2025 – Present</span>
+                </div>
+                <ul>
+                    <li>Provide standardized machine maintenance procedures to optimize performance and proactively mitigate equipment downtime.</li>
+                    <li>Manage and execute inventory control protocols for shop machinery and production equipment.</li>
+                    <li>Collaborate closely with the core Engineering team to ensure continuous compliance with facility quality standards.</li>
+                    <li>Utilize AutoCAD and EZCAD to manage technical designs and drawing specifications for injection molding machinery producing diverse surge protection products.</li>
+                    <li>Previously served as a Preventive Machine Engineer prior to advancing into the primary Machine Engineer position.</li>
+                </ul>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-title">
+                        <h3>Engineering Intern (Field & Office Engineer)</h3>
+                        <span class="company">R.A. Aguilar Construction Services Corp.</span>
+                    </div>
+                    <span class="date">Mar 2025 – May 2025</span>
+                </div>
+                <ul>
+                    <li>Assisted structural and layout design pipelines utilizing AutoCAD systems.</li>
+                    <li>Participated actively in physical on-site inspections and operational project management side-by-side with senior firm engineers.</li>
+                    <li>Supported cross-site logistical planning and precise assets tracking across active development zones.</li>
+                </ul>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-title">
+                        <h3>Production Operator</h3>
+                        <span class="company">Bojie Manufacturing Corp.</span>
+                    </div>
+                    <span class="date">Jun 2020 – Aug 2020 / Apr 2021 – Jul 2021</span>
+                </div>
+                <ul>
+                    <li>Operated and maintained high-speed production gear safely within high-volume manufacturing lines.</li>
+                    <li>Maintained structural alignment with internal safety standards and strict quality benchmark regulations.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Engineering Projects PDF Download Section -->
+    <section id="projects">
+        <h2>Engineering Projects & Blueprints</h2>
+        <div class="projects-grid">
+
+            <!-- Added Video Project: Electro-Pneumatic System -->
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Electro-Pneumatic System Project</h3>
+                    <p>A functioning electro-pneumatic automation sequence designed and executed by Group 4 & 6 (BET-PPT-S-2A) utilizing FluidSIM and logic pipelines.</p>
+                </div>
+                <a href="https://youtu.be/ksxHWindzko?si=RZC0C3gCHs9CuzV5" target="_blank" class="download-btn">
+                    🎬 Watch Project Video (YouTube)
+                </a>
+            </div>
+            
+            <!-- File 1: Drillbit for Wood -->
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Drill Bit for Wood</h3>
+                    <p>AutoCAD technical layout mapping geometrical cutting edges, pitch indices, and shank dimensions for custom industrial wood boring tools.</p>
+                </div>
+                <a href="Drillbit for wood.pdf" download="Drillbit_for_Wood_Blueprint.pdf" class="download-btn">
+                    📥 Download Schematic (PDF)
+                </a>
+            </div>
+
+            <!-- File 2: Nozzle File -->
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Nozzle Modification Blueprint</h3>
+                    <p>Precision mechanical component drawings documenting channel diameter ratios and dimensional updates tailored for facility extrusion/injection systems.</p>
+                </div>
+                <a href="Nozzle.pdf" download="Nozzle_Modification_Drawing.pdf" class="download-btn">
+                    📥 Download Blueprint (PDF)
+                </a>
+            </div>
+
+            <!-- File 3: Genset View (Iso) -->
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Genset Pad Layouts (Iso)</h3>
+                    <p>Combined engineering bundle featuring isometric configuration systems and detailed orthographic multi-view structural elevations for facility utility installation.</p>
+                </div>
+                <a href="genset_isometric.pdf" download="Genset_Isometric_Orthographic_Layout.pdf" class="download-btn">
+                    📥 Download Layouts (PDF)
+                </a>
+            </div>
+
+            <!-- File 4: Genset View (Ortho) -->
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Genset Pad Layouts (Ortho)</h3>
+                    <p>Combined engineering bundle featuring isometric configuration systems and detailed orthographic multi-view structural elevations for facility utility installation.</p>
+                </div>
+                <a href="genset-ortho.pdf" download="Genset_Isometric_Orthographic_Layout.pdf" class="download-btn">
+                    📥 Download Layouts (PDF)
+                </a>
+            </div>
+
+            <!-- File 5: Insertion Pin -->
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Insertion Pin Schematic</h3>
+                    <p>High-tolerance manufacturing design drafting structural pin values, material specification profiles, and precise alignment fits.</p>
+                </div>
+                <a href="Insertion Pin.pdf" download="Insertion_Pin_Specification.pdf" class="download-btn">
+                    📥 Download Specification (PDF)
+                </a>
+            </div>
+
+            <!-- File 6: Material Tool -->
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Material Tool Assembly</h3>
+                    <p>Production equipment structural design draft documenting custom tool modifications, tolerances, and assembly layouts.</p>
+                </div>
+                <a href="Material tool.pdf" download="Material_Tool_Assembly_Drawing.pdf" class="download-btn">
+                    📥 Download Assembly (PDF)
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills & Highlights Section -->
+    <section id="skills">
+        <h2>Skills & Expertise</h2>
+        <div class="skills-container">
+            
+            <div class="skills-category">
+                <h3>Core Skills</h3>
+                <div class="skills-list">
+                    <span class="skill-tag">Preventive Maintenance</span>
+                    <span class="skill-tag">Machine Troubleshooting</span>
+                    <span class="skill-tag">Powerplant Technology</span>
+                    <span class="skill-tag">Electro-Pneumatic Systems</span>
+                    <span class="skill-tag">Site-Based Planning</span>
+                    <span class="skill-tag">Inventory Tracking</span>
+                    <span class="skill-tag">Logistical Planning</span>
+                    <span class="skill-tag">Practical Problem Solving</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Software & Tools</h3>
+                <div class="skills-list">
+                    <span class="skill-tag">AutoCAD Software</span>
+                    <span class="skill-tag">EZCAD</span>
+                    <span class="skill-tag">Festo FluidSIM</span>
+                    <span class="skill-tag">Notepad++</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Certifications</h3>
+                <div class="skills-list">
+                    <span class="skill-tag">Certified First Aider (Red Cross)</span>
+                    <span class="skill-tag">Emergency First Responder</span>
+                    <span class="skill-tag">Licensed Driver</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Languages</h3>
+                <div class="skills-list">
+                    <span class="skill-tag">Tagalog (Fluent)</span>
+                    <span class="skill-tag">English (Advanced)</span>
+                    <span class="skill-tag">Bisaya (Proficient)</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Additional Projects Highlight -->
+        <div style="margin-top: 3rem; background-color: var(--card-bg); padding: 2rem; border-radius: 8px;">
+            <h3 style="color: var(--accent); margin-bottom: 0.5rem;">Key Highlight</h3>
+            <p style="color: var(--text-muted);">
+                Successfully co-designed and built a functioning electro-pneumatic automation system leveraging AutoCAD and FluidSIM software pipelines. 
+                Outside of engineering, I actively serve my community as a Volunteer Rescuer for a local non-profit organization.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <div class="info-grid">
+            <div class="contact-content">
+                <div class="contact-item">
+                    <span class="contact-label">Location</span>
+                    <span class="contact-value">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Gen.+Trias,+Cavite,+Philippines" target="_blank" class="contact-link">
+                            Gen. Trias, Cavite, Philippines ↗
+                        </a>
+                    </span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">
+                        <a href="mailto:rchiejohn.bigaran@gmail.com" class="contact-link">
+                            rchiejohn.bigaran@gmail.com
+                        </a>
+                    </span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Phone</span>
+                    <span class="contact-value">
+                        <a href="tel:+639568340735" class="contact-link">
+                            +63 956 834 0735
+                        </a>
+                    </span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Education</span>
+                    <span class="contact-value">
+                        <a href="https://www.tupcavite.edu.ph" target="_blank" class="contact-link">
+                            TUP Cavite — BET-MET-Powerplant Engineering Technology ↗
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 R-chie John C. Bigaran. Built with precision.</p>
+    </footer>
+
+</body>
+</html>
